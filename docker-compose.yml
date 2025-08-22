@@ -1,0 +1,40 @@
+version: '3.4'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5145:5145"
+    environment:
+      - ASPNETCORE_URLS=http://+:5145
+      - ConnectionStrings__DefaultConnection=Server=db;Database=EPAPIDB;User=sa;Password=password123*;TrustServerCertificate=True
+    depends_on:
+      - db
+    restart: always
+
+  migrations:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build # Use the 'build' stage which has the SDK and EF tools
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db;Database=EPAPIDB;User=sa;Password=password123*;TrustServerCertificate=True
+    depends_on:
+      - db
+    command: ["dotnet", "ef", "database", "update", "--project", "App/EPAPI.csproj"]
+
+  db:
+    image: "mcr.microsoft.com/mssql/server:2022-latest"
+    environment:
+      SA_PASSWORD: "password123*"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    restart: always
+
+volumes:
+  sqlserver_data:

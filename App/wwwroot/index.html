@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Performance Dashboard</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        .container { width: 90%; max-width: 800px; margin: 20px auto; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+        h1, h2, h3 { color: #333; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="password"] { width: calc(100% - 22px); padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; }
+        button { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        .logout-btn { float: right; background-color: #dc3545; }
+        .logout-btn:hover { background-color: #c82333; }
+        .data-section { margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; }
+        .employee-details p { margin: 5px 0; }
+        .review-item { margin-bottom: 5px; padding: 5px; background-color: #f9f9f9; border-radius: 4px; }
+        .visual-indicator { display: inline-block; width: 100px; height: 20px; line-height: 20px; text-align: center; color: white; border-radius: 4px; margin-right: 5px; font-size: 0.8em; margin-bottom: 5px; }
+        .score-0 { background-color: #dc3545; } /* Never */
+        .score-1 { background-color: #ffc107; } /* Rarely */
+        .score-3 { background-color: #17a2b8; } /* Frequently */
+        .score-4 { background-color: #28a745; } /* Almost always */
+        .score-5 { background-color: #007bff; } /* Always */
+        .score-not-observed { background-color: #6c757d; } /* Not observed */
+
+        .employee-list-item { padding: 8px 12px; margin-bottom: 5px; background-color: #e9e9e9; border-radius: 4px; cursor: pointer; }
+        .employee-list-item:hover { background-color: #dcdcdc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="login-screen">
+            <h1>Login</h1>
+            <form id="loginForm">
+                <label for="loginEmail">Email:</label>
+                <input type="text" id="loginEmail" name="email" required> <!-- Added name attribute -->
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" name="password" required> <!-- Added name attribute -->
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+        <div id="dashboard-screen" class="hidden">
+            <h1>Employee Dashboard <button id="logoutBtn" class="logout-btn">Logout</button></h1>
+            
+            <h2>Select an Employee</h2>
+            <div id="employeeList"></div>
+
+            <div id="results" class="data-section hidden">
+                <h2>Employee Data</h2>
+                <div id="employeeDetails"></div>
+                <div id="performanceReviews"></div>
+                <div id="growthPotentialData"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
