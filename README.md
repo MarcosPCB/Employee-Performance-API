@@ -24,7 +24,7 @@ This project is a .NET REST API that centralizes employee performance data and p
 1.  **Clone the repository.**
 2.  **Start the SQL Server container:**
     ```bash
-    docker-compose -f App/test/docker/sql-server/docker-compose.yml up -d
+    docker-compose -f test/docker/sql-server/docker-compose.yml up -d
     ```
 3.  **Apply the database migrations:**
     ```bash
