@@ -30,6 +30,7 @@ This project is a .NET REST API that centralizes employee performance data and p
     ```bash
     docker-compose -f test/docker/sql-server/docker-compose.yml up -d
     ```
+    > **Note:** The `docker-compose.yml` file for the SQL Server container does not have a volume attached to it. This is intentional, as the database is seeded with test data and is not meant to be persistent.
 3.  **Apply the database migrations:**
     You can use the `apply-migrations.bat` or `apply-migrations.sh` script, or run the command manually:
     ```bash
@@ -66,6 +67,27 @@ To run the tests individually, you can use the `dotnet test` command:
     dotnet test IntegrationTests/EPAPI.IntegrationTests.csproj
     ```
 
+## Dockerization
+
+The project includes a `Dockerfile` to containerize the application and a `docker-compose.yml` file to orchestrate the services.
+
+To build the Docker image, you can use the following command:
+```bash
+docker build .
+```
+
+To run the application using Docker, you can use the following command:
+
+```bash
+docker-compose up -d
+```
+
+This will run the API image and start the SQL Server container. The `docker-compose.yml` file is configured to handle everything for you.
+
+> **Note:** The App container takes approximately 30 seconds to start up.
+
+> **Note:** The `docker-compose.yml` file for the SQL Server container does not have a volume attached to it. This is intentional, as the database is seeded with test data and is not meant to be persistent.
+
 ## API Endpoints
 
 ### Authentication
@@ -92,15 +114,21 @@ To run the tests individually, you can use the `dotnet test` command:
 -   `GET /api/Performance/employee/{employeeId}/growth-potential`: Returns the growth potential of an employee.
 -   `GET /api/Performance/employee/{employeeId}/time-to-next-role`: Returns the estimated time in months for an employee to reach the next job level.
 
+## Swagger Documentation
+
+The API documentation is available through Swagger UI. Once the application is running, you can access the documentation at the following URL:
+
+[http://localhost:5145/swagger/index.html](http://localhost:5145/swagger/index.html)
+
+The Swagger UI allows you to explore the API endpoints, view the request and response models, and test the endpoints directly from your browser.
+
 ## Frontend
 
 The project includes a minimal frontend to demonstrate the growth potential of an employee. The frontend is a simple HTML page that uses JavaScript to fetch and display the data from the API.
 
 To use the frontend, you need to:
 1.  Run the application.
-2.  Open the `App/wwwroot/index.html` file in your browser.
-
-The frontend has a hardcoded employee ID and JWT. You can change these values in the `dashboard.js` file to test with different employees and users.
+2.  In the browser, access [http://localhost:5145/index.html](http://localhost:5145/index.html)
 
 ## Growth Calculation
 
