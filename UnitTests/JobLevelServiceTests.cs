@@ -52,12 +52,12 @@ namespace EPAPI.Tests
             // Arrange
             var jobLevels = new List<JobLevel>
             {
-                new JobLevel { Id = 1, Name = "Senior", Order = 3, TargetScore = 4.5 }
+                new JobLevel { Id = 1, Name = "Manager", Order = 5, TargetScore = 5.0 }
             };
             SeedDatabase(jobLevels);
 
             // Act
-            var result = await _jobLevelService.GetNextJobLevel("Senior");
+            var result = await _jobLevelService.GetNextJobLevel("Manager");
 
             // Assert
             Assert.Null(result);

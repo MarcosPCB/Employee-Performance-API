@@ -37,7 +37,8 @@ namespace EPAPI.Controllers
                     u.Id,
                     u.Username,
                     u.Email,
-                    u.Role
+                    u.Role,
+                    u.Employee
                 })
                 .FirstOrDefaultAsync();
             if (user == null) {
@@ -49,7 +50,7 @@ namespace EPAPI.Controllers
         }
 
         [HttpGet("/api/admin/users")]
-        [Authorize(Roles = "Admin,SuperAdmin")]
+        [Authorize(Roles = "Admin,SuperAdmin,HR,Manager,Director")]
         public async Task<IActionResult> GetUsersForAdmin()
         {
             var users = await _context.Users

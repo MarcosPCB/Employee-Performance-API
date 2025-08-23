@@ -22,7 +22,7 @@ namespace EPAPI.Tests
         public async Task CalculateGrowthPotential_ShouldReturnZero_WhenNoNextJobLevel()
         {
             // Arrange
-            var employee = new Employee { FullName = "Test", Email = "test@test.com", JobLevel = "Senior", CareerTrack = "Technical" };
+            var employee = new Employee { FullName = "Test", Email = "test@test.com", JobLevel = "Manager", CareerTrack = "Technical" };
             _jobLevelServiceMock.Setup(s => s.GetNextJobLevel(employee.JobLevel)).ReturnsAsync((string)null);
 
             // Act
@@ -70,8 +70,8 @@ namespace EPAPI.Tests
             // Arrange
             var employee = new Employee { FullName = "Test", Email = "test@test.com", JobLevel = "Junior", CareerTrack = "Technical" };
             _jobLevelServiceMock.Setup(s => s.GetNextJobLevel(employee.JobLevel)).ReturnsAsync("Mid");
-            _jobLevelServiceMock.Setup(s => s.GetTargetScoreForJobLevel("Mid")).ReturnsAsync(4.0);
-            _performanceServiceMock.Setup(s => s.GetCurrentAverageScore(employee)).ReturnsAsync(3.0);
+            _jobLevelServiceMock.Setup(s => s.GetTargetScoreForJobLevel("Mid")).ReturnsAsync(3.5);
+            _performanceServiceMock.Setup(s => s.GetCurrentAverageScore(employee)).ReturnsAsync(2.5);
             // Improvement needed: 1.0. Cycles needed: Ceiling(1.0 / 2.0) = 1. Months: 1 * 6 = 6.
 
             // Act

@@ -16,22 +16,28 @@ This project is a .NET REST API that centralizes employee performance data and p
 ## Requirements
 
 -   [.NET 8 SDK](https://dotnet.microsoft.com/download)
+-   [Entity Framework Core Tools](https://learn.microsoft.com/en-us/ef/core/cli/dotnet)
 -   [Docker](https://www.docker.com/)
 -   [Docker Compose](https://docs.docker.com/compose/)
 
 ## Getting Started
 
 1.  **Clone the repository.**
+    ```bash
+    git clone https://github.com/MarcosPCB/Employee-Performance-API.git
+    ```
 2.  **Start the SQL Server container:**
     ```bash
     docker-compose -f test/docker/sql-server/docker-compose.yml up -d
     ```
 3.  **Apply the database migrations:**
+    You can use the `apply-migrations.bat` or `apply-migrations.sh` script, or run the command manually:
     ```bash
     dotnet ef database update --project App/EPAPI.csproj
     ```
     The database is seeded with all the necessary data to test the application.
 4.  **Run the project:**
+    You can use the `run-project.bat` or `run-project.sh` script, or run the command manually:
     ```bash
     dotnet run --project App/EPAPI.csproj
     ```
@@ -71,6 +77,13 @@ To run the tests individually, you can use the `dotnet test` command:
 
 -   `GET /api/User/profile`: Returns the profile of the authenticated user.
 -   `GET /api/User/users`: Returns a list of all users (Admin and HR roles only).
+
+### Employee
+
+-   `GET /api/employee/all`: Returns a list of all employees.
+-   `GET /api/employee/{employeeId}`: Returns a specific employee by their ID.
+-   `POST /api/employee/create`: Creates a new employee.
+-   `PUT /api/employee/{employeeId}/attach-user/{userId}`: Attaches a user to an employee.
 
 ### Performance
 

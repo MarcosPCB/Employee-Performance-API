@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using EPAPI.Models;
+using EPAPI.Models.DTOs;
 
 namespace EPAPI.Controllers
 {
@@ -76,6 +77,43 @@ namespace EPAPI.Controllers
             }
 
             return Ok(employee);
+        }
+
+        [HttpPost("create")]
+        [Authorize(Roles = "HR,Manager")] // Only HR and Managers can create employees
+        public async Task<ActionResult<Employee>> CreateEmployee(CreateEmployeeRequest request)
+        {
+            if (await _context.Employees.AnyAsync(e => e.Email == request.Email))
+            {
+                return BadRequest(new { message = "Email already registered" });
+            }
+
+            var employee = new Employee
+            {
+                FullName = request.FullName,
+                Email = request.Email,
+                CompanyTenureMonths = request.CompanyTenureMonths,
+                TimeInCurrentRoleMonths = request.TimeInCurrentRoleMonths,
+                CareerTrack = request.CareerTrack,
+                JobLevel = request.JobLevel
+            };
+
+            _context.Employees.Add(employee);
+            await _context.SaveChangesAsync();
+
+            return Ok(employee);
+        }
+
+        [HttpPut("{employeeId}/attach-user/{userId}")]
+        [Authorize(Roles = "HR,Manager")] // Only HR and Managers can attach users
+        public async Task<IActionResult> AttachUserToEmployee(int employeeId, int userId)
+        {
+            var user = await _employeeService.AttachUserToEmployee(employeeId, userId);
+            if (user == null)
+            {
+                return NotFound(new { message = "Employee or User not found" });
+            }
+            return Ok(new { message = "User attached to employee successfully" });
         }
     }
 }

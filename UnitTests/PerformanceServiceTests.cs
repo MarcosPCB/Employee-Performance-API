@@ -40,8 +40,8 @@ namespace EPAPI.Tests
             };
             var weights = new List<CareerTrackCategoryWeight>
             {
-                new CareerTrackCategoryWeight { CareerTrackName = "Technical", EvaluationCategoryId = 1, Weight = 1.5 },
-                new CareerTrackCategoryWeight { CareerTrackName = "Technical", EvaluationCategoryId = 2, Weight = 0.5 }
+                new CareerTrackCategoryWeight { CareerTrackName = "Technical", EvaluationCategoryId = 1, Weight = 0.6 },
+                new CareerTrackCategoryWeight { CareerTrackName = "Technical", EvaluationCategoryId = 2, Weight = 0.2 }
             };
             SeedDatabase(frequencyPoints, weights);
 
@@ -57,25 +57,25 @@ namespace EPAPI.Tests
                     {
                         ReviewItems = new List<PerformanceReviewItem>
                         {
-                            new PerformanceReviewItem { EvaluationCategoryId = 1, Frequency = "Frequently" }, // Score: 3, Weight: 1.5 -> WeightedScore: 4.5
-                            new PerformanceReviewItem { EvaluationCategoryId = 2, Frequency = "Rarely" }      // Score: 1, Weight: 0.5 -> WeightedScore: 0.5
+                            new PerformanceReviewItem { EvaluationCategoryId = 1, Frequency = "Frequently" }, // Score: 3, Weight: 0.6 -> WeightedScore: 1.8
+                            new PerformanceReviewItem { EvaluationCategoryId = 2, Frequency = "Rarely" }      // Score: 1, Weight: 0.2 -> WeightedScore: 0.2
                         }
                     }
                 }
             };
-            // Total Weighted Score: 4.5 + 0.5 = 5.0
-            // Total Weight: 1.5 + 0.5 = 2.0
-            // Expected Average: 5.0 / 2.0 = 2.5
+            // Total Weighted Score: 1.8 + 0.2 = 2.0
+            // Total Weight: 0.6 + 0.2 = 0.8
+            // Expected Average: 2.0 / 0.8 = 2.5
 
             // Act
             var result = await _performanceService.GetCurrentAverageScore(employee);
 
             // Assert
-            Assert.Equal(2.5, result);
+            Assert.True(Math.Abs(result - 2.5) < 0.0001);
         }
 
         [Fact]
-        public async Task GetCurrentAverageScore_ShouldUseDefaultWeightOfOne_WhenWeightIsMissing()
+        public async Task GetCurrentAverageScore_ShouldUseDefaultWeight_WhenWeightIsMissing()
         {
             // Arrange
             var frequencyPoints = new List<FrequencyPoint> { new FrequencyPoint { Name = "Always", Value = 5 } };
@@ -94,12 +94,12 @@ namespace EPAPI.Tests
                     {
                         ReviewItems = new List<PerformanceReviewItem>
                         {
-                            new PerformanceReviewItem { EvaluationCategoryId = 1, Frequency = "Always" } // Score: 5, Weight: 1.0 (default)
+                            new PerformanceReviewItem { EvaluationCategoryId = 1, Frequency = "Always" } // Score: 5, Weight: 0.2 (default)
                         }
                     }
                 }
             };
-            // Expected Average: 5.0 / 1.0 = 5.0
+            // Expected Average: (5.0 * 0.2) / 0.2 = 5.0
 
             // Act
             var result = await _performanceService.GetCurrentAverageScore(employee);
