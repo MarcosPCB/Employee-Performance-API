@@ -32,9 +32,9 @@ services:
       ACCEPT_EULA: "Y"
     ports:
       - "1433:1433"
-    volumes:
-      - sqlserver_data:/var/opt/mssql
+    #volumes:
+      #- sqlserver_data:/var/opt/mssql
     restart: always
 
-volumes:
-  sqlserver_data:
+#volumes:
+  #sqlserver_data:
